@@ -1,12 +1,11 @@
-"""Draw the profile cards as SVG into assets/:  python scripts/build.py
+"""Draw the profile graphics as SVG into assets/:  python scripts/build.py
 
-Theme: Hum (cut paper and card stock), with its blue ink and blue accent swapped for warm ones.
-Text is drawn as outlines from Quicksand (SIL Open Font License), which must be installed,
-so the cards look the same for every visitor. Edit the words below, then run this file.
+Hallmark, custom. Idea: the name is built from flat blocks, and the whole page is cut from the same blocks.
+Text is drawn as outlines from Quicksand (SIL Open Font License), which must be installed.
+Every colour is a token below. Edit the words, then run this file.
 """
 import math
 import os
-import random
 import struct
 from functools import lru_cache
 from pathlib import Path
@@ -14,7 +13,6 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 
-# ---- tokens (OKLCH) ----------------------------------------------------------
 def oklch(l, c, h):
     a, b = c * math.cos(math.radians(h)), c * math.sin(math.radians(h))
     x, y, z = ((l + .3963377774 * a + .2158037573 * b) ** 3,
@@ -27,12 +25,10 @@ def oklch(l, c, h):
     return "#" + "".join(f"{round(v * 255):02x}" for v in srgb)
 
 
-PAPER, PAPER_2, FRINGE = oklch(.97, .012, 95), oklch(.945, .022, 85), oklch(.992, .006, 95)
-INK, INK_2, RULE = oklch(.24, .03, 40), oklch(.43, .03, 40), oklch(.87, .016, 95)
-PEAR, PEAR_DEEP = oklch(.87, .175, 96), oklch(.72, .16, 92)
-CORAL, CORAL_SOFT, CORAL_INK = oklch(.72, .17, 28), oklch(.86, .075, 35), oklch(.52, .17, 30)
-MINT, MINT_DEEP = oklch(.85, .12, 152), oklch(.48, .12, 155)
-SAND, EDGE, KRAFT = oklch(.86, .07, 76), oklch(.74, .06, 75), oklch(.63, .085, 62)
+# ---- tokens (OKLCH) ----------------------------------------------------------
+TOMATO, PINK, BUTTER = oklch(.68, .2, 34), oklch(.82, .11, 355), oklch(.89, .15, 92)
+LIME, LEAF = oklch(.89, .17, 125), oklch(.49, .11, 152)
+WINE, CREAM, BLUSH = oklch(.26, .08, 12), oklch(.965, .018, 90), oklch(.93, .035, 20)
 
 
 # ---- Quicksand outlines ------------------------------------------------------
@@ -157,144 +153,152 @@ class Font:
 BOLD, MEDIUM = Font("Quicksand-Bold.ttf"), Font("Quicksand-Medium.ttf")
 
 
-def t(x, y, s, size, fill=INK, font=BOLD, anchor="start"):
+def t(x, y, s, size, fill, font=BOLD, anchor="start"):
     if anchor == "middle":
         x -= font.width(s, size) / 2
     return f'<path fill="{fill}" d="{font.path(s, x, y, size)}"/>'
 
 
-# ---- cut paper ---------------------------------------------------------------
-def torn(x, y, w, h, seed, rough=3.2, step=11):
-    """A rectangle with hand-torn edges, the same tear on every run."""
-    r = random.Random(seed)
-    pts = []
-    for x0, y0, x1, y1, nx, ny in ((x, y, x + w, y, 0, 1), (x + w, y, x + w, y + h, -1, 0),
-                                   (x + w, y + h, x, y + h, 0, -1), (x, y + h, x, y, 1, 0)):
-        n = max(2, int(math.hypot(x1 - x0, y1 - y0) / step))
-        for i in range(n):
-            j = r.uniform(-rough, rough)
-            pts.append(f"{x0 + (x1 - x0) * i / n + nx * j:.1f},{y0 + (y1 - y0) * i / n + ny * j:.1f}")
-    return " ".join(pts)
-
-
-def sheet(x, y, w, h, fill, seed):
-    """Fibre fringe, then the paper, then its grain."""
-    top = torn(x, y, w, h, seed)
-    return (f'<polygon points="{torn(x - 1, y - 1, w + 3, h + 3, seed + 1, 4)}" fill="{FRINGE}" filter="url(#lift)"/>'
-            f'<polygon points="{top}" fill="{fill}"/><polygon points="{top}" filter="url(#grain)" opacity=".5"/>')
-
-
-def stock(x, y, w, h, fill, edge, r=16):
-    """A pressable card-stock control: flat face, solid edge below."""
-    return (f'<rect x="{x}" y="{y + 5}" width="{w}" height="{h}" rx="{r}" fill="{edge}"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>')
-
-
-def svg(w, h, alt, body, css=""):
+def svg(w, h, alt, body, css="", radius=20):
     alt = alt.replace("&", "and").replace('"', "'")
     style = f"<style>{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>" if css else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{alt}">
 <title>{alt}</title>{style}
-<defs>
-<filter id="lift" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="{INK}" flood-opacity=".28"/></filter>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .2  0 0 0 .28 0"/><feComposite operator="in" in2="SourceGraphic"/></filter>
-</defs>
-{body}
+<clipPath id="c"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath>
+<g clip-path="url(#c)">{body}</g>
 </svg>
 """
 
 
+def rect(x, y, w, h, fill, r=0):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>'
+
+
+def shape(d, fill):
+    return f'<path fill="{fill}" fill-rule="evenodd" d="{d}"/>'
+
+
+# ---- letters built from blocks, on a 100 x 100 grid --------------------------
+def ring(cx, cy, r):
+    return f"M{cx - r} {cy}a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0Z"
+
+
+LETTERS = {
+    "A": "M0 100V50A50 50 0 0 1 100 50V100H65V76H35V100Z" + ring(50, 45, 13),
+    "Y": "M0 0H34L50 27L66 0H100L67 54V100H33V54Z",
+    "U": "M0 0H32V52A18 18 0 0 0 68 52V0H100V50A50 50 0 0 1 0 50Z",
+    "S": "M100 0H31A31 31 0 0 0 31 62H63A5 5 0 0 1 63 72H0V100H69A31 31 0 0 0 69 38H37A5 5 0 0 1 37 28H100Z",
+    "H": "M0 0H33V34H67V0H100V100H67V66H33V100H0Z",
+    "N": "M0 0H34L68 52V0H100V100H66L32 48V100H0Z",
+    "D": "M0 0H50A50 50 0 0 1 50 100H0Z" + ring(43, 50, 15),
+}
+MOSAIC = (
+    (("A", TOMATO, BUTTER), ("A", PINK, WINE), ("Y", LEAF, LIME), ("U", BUTTER, TOMATO), ("S", WINE, PINK), ("H", LIME, LEAF)),
+    (("A", LEAF, PINK), ("N", BUTTER, WINE), ("A", PINK, TOMATO), ("N", WINE, LIME), ("D", TOMATO, CREAM), (None, CREAM, TOMATO)),
+)
+TILE = 141
+
+
 # ---- the page ----------------------------------------------------------------
 def hero():
-    b = sheet(22, 24, 812, 332, CORAL_SOFT, 7) + sheet(10, 10, 812, 332, PAPER, 3)
-    b += t(44, 100, "Aayush Anand", 70)
-    b += t(46, 146, "Agentic AI Developer and Energy Systems Engineer", 27, CORAL_INK)
-    b += t(46, 186, "I build LLM agents that check their own work.", 21, INK_2, MEDIUM)
-    b += f'<polygon points="{torn(34, 214, 764, 102, 11)}" fill="{KRAFT}"/>'
-    for i, (word, fill, edge) in enumerate((("generate", PEAR, PEAR_DEEP), ("check", CORAL, CORAL_INK),
-                                            ("retry", SAND, EDGE), ("ship", MINT, MINT_DEEP))):
-        x = 62 + i * 184
-        b += f'<g class="k" style="animation-delay:{.4 + i * .45}s">{stock(x, 234, 156, 56, fill, edge)}{t(x + 78, 272, word, 28, anchor="middle")}</g>'
-    css = ".k{animation:press .45s cubic-bezier(.34,1.56,.64,1) 2 both}@keyframes press{50%{transform:translateY(5px)}}"
-    return svg(850, 372, "Aayush Anand, Agentic AI Developer and Energy Systems Engineer. I build LLM agents that check their own work.", b, css)
+    b = ""
+    for row, tiles in enumerate(MOSAIC):
+        for col, (letter, ground, ink) in enumerate(tiles):
+            x, y = col * TILE, row * TILE
+            b += rect(x, y, TILE, TILE, ground)
+            if letter:
+                art = f'<g transform="translate({x + 24} {y + 24}) scale(.93)">{shape(LETTERS[letter], ink)}</g>'
+                cls = "in"
+            else:  # the last tile: a flower that turns once
+                art = "".join(f'<ellipse cx="{x + 70.5}" cy="{y + 43}" rx="15" ry="30" fill="{ink}" '
+                              f'transform="rotate({a} {x + 70.5} {y + 70.5})"/>' for a in range(0, 360, 60))
+                art += f'<circle cx="{x + 70.5}" cy="{y + 70.5}" r="17" fill="{BUTTER}"/>'
+                cls = "spin"
+            b += f'<g class="{cls}" style="animation-delay:{(row * 6 + col) * .07:.2f}s">{art}</g>'
+    css = (".in,.spin{transform-box:fill-box;transform-origin:center}"
+           ".in{animation:pop .55s cubic-bezier(.34,1.56,.64,1) both}"
+           ".spin{animation:turn 2.4s cubic-bezier(.22,1,.36,1) both}"
+           "@keyframes pop{from{transform:scale(0) rotate(-90deg)}}"
+           "@keyframes turn{from{transform:rotate(-360deg) scale(.2)}}")
+    return svg(TILE * 6, TILE * 2, "Aayush Anand", b, css)
 
 
-def button(label, fill, edge, width):
-    return svg(width, 66, label, stock(3, 3, width - 6, 54, fill, edge) + t(width / 2, 37, label, 20, anchor="middle"))
+def button(label, fill, ink, width):
+    return svg(width, 52, label, rect(0, 0, width, 52, fill) + t(width / 2, 33, label, 19, ink, anchor="middle"), radius=26)
 
 
-def work():
+def work(stacked=False):
+    w, h = (423, 420) if stacked else (846, 210)
     b, alt = "", []
-    for x, seed, fill, title, figure, lines in (
-        (8, 21, PEAR, "A+ content platform", "18", ("image checks an LLM judge", "runs before delivery")),
-        (432, 33, MINT, "Listing quality engine", "33", ("weighted checks on a", "100-point listing rubric")),
-    ):
-        b += sheet(x, 8, 404, 196, fill, seed)
-        b += t(x + 28, 52, title, 25)
-        b += t(x + 26, 138, figure, 76)
-        for i, line in enumerate(lines):
-            b += t(x + 140, 107 + i * 27, line, 19, INK, MEDIUM)
-        b += t(x + 28, 178, "Multi-agent, for Amazon sellers" if figure == "18" else "Text and images, then rewrites", 17, INK_2, MEDIUM)
+    for i, (ground, figure, title, lines) in enumerate((
+        (PINK, "18", "A+ content platform", ("image checks by an LLM judge", "before anything is delivered")),
+        (LIME, "33", "Listing quality engine", ("weighted checks on a", "100-point listing rubric")),
+    )):
+        x, y = (0, i * 210) if stacked else (i * 423, 0)
+        b += rect(x, y, 423, 210, ground)
+        b += t(x + 28, y + 126, figure, 128, WINE)
+        fx = x + 40 + BOLD.width(figure, 128)
+        for j, line in enumerate(lines):
+            b += t(fx, y + 86 + j * 26, line, 16, WINE, MEDIUM)
+        b += t(x + 30, y + 178, title, 30, WINE)
         alt.append(f"{title}: {figure} {' '.join(lines)}")
-    return svg(850, 220, ". ".join(alt), b)
+    return svg(w, h, ". ".join(alt), b)
 
 
-def card(seed, fill, title, lines, figure=None, unit=(), steps=()):
-    b = sheet(8, 8, 392, 226, fill, seed)
-    b += t(34, 56, title, 27)
-    for i, line in enumerate(lines):
-        b += t(34, 88 + i * 25, line, 18, INK, MEDIUM)
-    if figure:
-        b += t(34, 196, figure, 48)
-        fx = 50 + BOLD.width(figure, 48)
-        for i, line in enumerate(unit):
-            b += t(fx, 176 + i * 21, line, 16, INK_2, MEDIUM)
-    x = 30
-    for step in steps:
-        w = BOLD.width(step, 16) + 20
-        b += stock(x, 164, w, 36, PAPER, EDGE, 10) + t(x + w / 2, 188, step, 16, anchor="middle")
-        x += w + 8
-    return svg(415, 248, f"{title}: {' '.join(lines)} {figure or ''} {' '.join(unit)} {', '.join(steps)}", b)
-
-
+# one big shape per project, drawn in the card's top right
+ART = {
+    "video": '<path d="M300 40 L380 88 L300 136 Z" fill="{a}" stroke="{a}" stroke-width="22" stroke-linejoin="round"/>',
+    "solar": '<path d="M262 112a62 62 0 0 1 124 0Z" fill="{a}"/>'
+             '<rect x="262" y="124" width="124" height="12" rx="6" fill="{a}"/><rect x="286" y="146" width="76" height="12" rx="6" fill="{a}"/>',
+    "rtm": "".join(f'<rect x="{262 + i * 33}" y="{y}" width="25" height="{140 - y}" rx="12.5" fill="{{a}}"/>'
+                   for i, y in enumerate((36, 62, 50, 92))),
+    "oil": '<path d="M330 30C330 30 378 84 378 112A48 48 0 0 1 282 112C282 84 330 30 330 30Z" fill="{a}"/>',
+}
 PROJECTS = {
-    "video": (41, CORAL_SOFT, "Video narration", ("Finds a video's key moments and", "adds an AI avatar to introduce them."),
-              None, (), ("transcribe", "pick", "narrate", "stitch")),
-    "solar": (43, MINT, "Solar-LPG cooking", ("Solar cooking for a hostel mess,", "modelled hour by hour."),
-              "454", ("LPG cylinders a year,", "14 dishes, no storage")),
-    "rtm": (47, PEAR, "RTM price forecast", ("Real-time electricity prices on", "the Indian Energy Exchange."),
-            "14.7%", ("lower error than", "yesterday's price")),
-    "oil": (53, SAND, "Crude oil risk", ("Volatility and tail risk for Brent", "and WTI. My Master's thesis."),
-            "16–23%", ("better than naive", "at 5 days")),
+    "video": (TOMATO, BUTTER, WINE, "Video narration", ("Finds a video’s key moments;", "an AI avatar introduces them."), None),
+    "solar": (BUTTER, TOMATO, WINE, "Solar-LPG cooking", ("LPG cylinders a year for a hostel", "mess: 14 dishes, no storage."), "454"),
+    "rtm": (LEAF, LIME, CREAM, "RTM price forecast", ("lower error than yesterday’s", "price, on Indian power."), "14.7%"),
+    "oil": (PINK, WINE, WINE, "Crude oil risk", ("better than naive at 5 days,", "for Brent and WTI."), "16–23%"),
 }
 
-JOURNEY = [("IIT Bombay", "Energy, 2021", "o", CORAL), ("CPRG", "Policy, 2023", "u", PEAR_DEEP),
-           ("Waaree", "Research, 2024", "*", MINT_DEEP), ("Gen. Secretary", "Department, 2024", "x", CORAL),
-           ("Edvanta", "AI developer, 2025", "o", PEAR_DEEP), ("MySellerCentral", "Agentic AI, 2026", "*", CORAL)]
+
+def card(key, ground, accent, ink, title, lines, figure, small=False):
+    b = rect(0, 0, 415, 270, ground) + ART[key].format(a=accent)
+    if figure:
+        b += t(28, 110, figure, 68 if small else 60, ink)
+    b += t(28, 232 if small else 190, title, min(44, 360 * 100 / BOLD.width(title, 100)) if small else 31, ink)
+    for i, line in enumerate(() if small else lines):
+        b += t(29, 222 + i * 27, line, 20, ink, MEDIUM)
+    return svg(415, 270, f"{title}: {figure or ''} {' '.join(lines)}", b)
 
 
-def journey():
-    """A bed of plants set in type: each stop grows a little taller than the last."""
-    b = sheet(10, 10, 822, 262, PAPER, 61)
-    b += f'<polygon points="{torn(26, 190, 790, 20, 63, 3.5, 9)}" fill="{KRAFT}"/>'
-    for i, (name, role, head, colour) in enumerate(JOURNEY):
-        x, top = 92 + i * 132, 132 - i * 17
-        b += f'<path d="M{x} 194 V{top + 8}" stroke="{MINT_DEEP}" stroke-width="7" stroke-linecap="round" fill="none"/>'
-        for n, ly in enumerate(range(170, top + 22, -30)):
-            side = -1 if n % 2 else 1
-            b += f'<path d="M{x} {ly} q{side * 22} 0 {side * 24} -18" stroke="{MINT_DEEP}" stroke-width="6" stroke-linecap="round" fill="none"/>'
-        glyph_y = {"*": top + 22, "o": top + 9, "u": top + 8, "x": top + 8}[head]
-        b += t(x, glyph_y, head, 52, colour, anchor="middle")
-        b += t(x, 234, name, 16, anchor="middle") + t(x, 256, role, 13.5, INK_2, MEDIUM, "middle")
-    return svg(850, 286, "Path so far: " + "; ".join(f"{n}, {r}" for n, r, _, _ in JOURNEY), b)
+JOURNEY = [("IIT Bombay", "Energy, 2021"), ("CPRG", "Policy, 2023"), ("Waaree", "Research, 2024"),
+           ("Gen. Secretary", "Department, 2024"), ("Edvanta", "AI developer, 2025"), ("MySellerCentral", "Agentic AI, 2026")]
+
+
+def journey(cols=6):
+    """Six discs, each a sixth fuller than the last."""
+    w, h = cols * 141, 6 // cols * 184
+    b = rect(0, 0, w, h, BLUSH)
+    for i, (name, role) in enumerate(JOURNEY):
+        x, y, r = 70.5 + i % cols * 141, 62 + i // cols * 184, 34
+        b += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{CREAM}"/>'
+        if i == 5:
+            b += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{TOMATO}"/>'
+        else:
+            a = math.radians((i + 1) * 60)
+            b += shape(f"M{x} {y}V{y - r}A{r} {r} 0 {int(i > 2)} 1 {x + r * math.sin(a):.1f} {y - r * math.cos(a):.1f}Z", TOMATO)
+        b += t(x, y + 72, name, 15.5, WINE, anchor="middle") + t(x, y + 96, role, 13.5, WINE, MEDIUM, "middle")
+    return svg(w, h, "Path so far: " + "; ".join(f"{n}, {r}" for n, r in JOURNEY), b)
 
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    cards = {"hero": hero(), "work": work(), "path": journey(),
-             "button-linkedin": button("Message me about AI roles", PEAR, PEAR_DEEP, 312),
-             "button-repos": button("See all repositories", PAPER_2, EDGE, 252)}
-    cards.update({f"project-{k}": card(*v) for k, v in PROJECTS.items()})
+    cards = {"name": hero(), "shipped": work(), "shipped-phone": work(True), "steps": journey(), "steps-phone": journey(3),
+             "link-linkedin": button("Message me about AI roles", TOMATO, WINE, 290),
+             "link-repos": button("See all repositories", BUTTER, WINE, 236)}
+    cards.update({f"tile-{k}": card(k, *v) for k, v in PROJECTS.items()})
+    cards.update({f"tile-{k}-phone": card(k, *v, small=True) for k, v in PROJECTS.items()})
     for old in ASSETS.glob("*.svg"):
         old.unlink()
     for name, content in cards.items():
