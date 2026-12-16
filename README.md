@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Aayush M Anand: AI systems and forecasting for energy markets. IIT Bombay, Energy Engineering.">
+  <img src="assets/banner-light.svg" width="100%" alt="Aayush M Anand: AI systems and forecasting for energy markets. IIT Bombay, Energy Engineering.">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/aayushanand09/"><img src="https://img.shields.io/badge/LinkedIn-connect-e8735c?style=for-the-badge&labelColor=2a1c18" alt="LinkedIn"></a>
-  <a href="https://github.com/anandaayush09?tab=repositories"><img src="https://img.shields.io/badge/Projects-browse_all-e8735c?style=for-the-badge&labelColor=2a1c18" alt="All repositories"></a>
+  <a href="https://www.linkedin.com/in/aayushanand09/"><img src="https://img.shields.io/badge/LinkedIn-connect-e8735c?style=for-the-badge&labelColor=ffeadb" alt="LinkedIn"></a>
+  <a href="https://github.com/anandaayush09?tab=repositories"><img src="https://img.shields.io/badge/Projects-browse_all-e8735c?style=for-the-badge&labelColor=ffeadb" alt="All repositories"></a>
 </p>
 
 > **Forecast honestly, then build the thing that acts on it.**
 > A baseline to beat, a test to prove it, and the negative results left in.
 
-<img src="assets/journey.svg" width="100%" alt="Journey: IIT Bombay 2021, CPRG 2023, Department General Secretary and Waaree Energies 2024, Master's thesis, Realty AI and Edvanta 2025, KAS Global 2026.">
+<img src="assets/journey-light.svg" width="100%" alt="Journey: IIT Bombay 2021, CPRG 2023, Department General Secretary and Waaree Energies 2024, Master's thesis, Realty AI and Edvanta 2025, KAS Global 2026.">
 
 ## AI projects
 

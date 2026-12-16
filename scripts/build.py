@@ -3,8 +3,8 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
-BG, BG2, LINE = "#2a1c18", "#3b251d", "#6b4638"
-CORAL, PISTACHIO, APRICOT, TEXT, MUTED = "#ff8f7a", "#c5e384", "#ffc46b", "#fff6ee", "#d9bfb0"
+BG, BG2, LINE = "#fff8ef", "#ffeadb", "#ecc6ae"
+CORAL, PISTACHIO, APRICOT, TEXT, MUTED = "#c4432b", "#52701c", "#a45c00", "#3b251d", "#6e564a"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 
@@ -58,7 +58,7 @@ def timeline():
         accent = (CORAL, PISTACHIO, APRICOT)[i % 3]
         top = 62 if up else 176
         card = f'<line x1="{x}" x2="{x}" y1="{142 if up else 158}" y2="{128 if up else 172}" stroke="{LINE}" stroke-width="2"/>'
-        card += f'<rect x="{x - 66}" y="{top}" width="132" height="66" rx="9" fill="{BG}" stroke="{LINE}"/>'
+        card += f'<rect x="{x - 66}" y="{top}" width="132" height="66" rx="9" fill="#ffffff" stroke="{LINE}"/>'
         card += t(x, top + 20, what, 12, TEXT, 700, "middle")
         card += t(x, top + 39, a, 11, MUTED, 400, "middle") + t(x, top + 54, b, 11, MUTED, 400, "middle")
         card += f'<circle cx="{x}" cy="150" r="7" fill="{accent}" stroke="{BG}" stroke-width="3"/>'
@@ -72,7 +72,7 @@ def timeline():
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    for name, content in (("banner", header()), ("journey", timeline())):
+    for name, content in (("banner-light", header()), ("journey-light", timeline())):
         (ASSETS / f"{name}.svg").write_text(content, encoding="utf-8", newline="\n")
 
 
