@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/aayushanand09/"><img src="https://img.shields.io/badge/LinkedIn-connect-8b6fd6?style=for-the-badge&labelColor=1f1b2e" alt="LinkedIn"></a>
-  <a href="https://github.com/anandaayush09?tab=repositories"><img src="https://img.shields.io/badge/Projects-browse_all-8b6fd6?style=for-the-badge&labelColor=1f1b2e" alt="All repositories"></a>
+  <a href="https://www.linkedin.com/in/aayushanand09/"><img src="https://img.shields.io/badge/LinkedIn-connect-e8735c?style=for-the-badge&labelColor=2a1c18" alt="LinkedIn"></a>
+  <a href="https://github.com/anandaayush09?tab=repositories"><img src="https://img.shields.io/badge/Projects-browse_all-e8735c?style=for-the-badge&labelColor=2a1c18" alt="All repositories"></a>
 </p>
 
 > **Forecast honestly, then build the thing that acts on it.**

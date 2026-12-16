@@ -3,8 +3,8 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
-BG, BG2, LINE = "#1f1b2e", "#2c2440", "#4a3f6b"
-LAVENDER, MINT, PEACH, TEXT, MUTED = "#c4a7ff", "#8ce8c8", "#ffb4a2", "#f6f2ff", "#bdb3d6"
+BG, BG2, LINE = "#2a1c18", "#3b251d", "#6b4638"
+CORAL, PISTACHIO, APRICOT, TEXT, MUTED = "#ff8f7a", "#c5e384", "#ffc46b", "#fff6ee", "#d9bfb0"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 
@@ -28,11 +28,11 @@ def header():
     actual = "M500 128 L530 112 L558 120 L586 84 L614 98 L642 62 L670 90 L698 74"
     forecast = "M698 74 L728 92 L756 58 L784 70 L816 40"
     body = "".join(f'<line x1="500" x2="816" y1="{y}" y2="{y}" stroke="{LINE}" stroke-width="1"/>' for y in (48, 88, 128))
-    body += f'<path d="{actual}" fill="none" stroke="{LAVENDER}" stroke-width="3" stroke-linejoin="round"/>'
-    body += f'<path d="{forecast}" fill="none" stroke="{MINT}" stroke-width="3" stroke-dasharray="7 6" class="f"/>'
-    body += f'<circle cx="698" cy="74" r="6" fill="{PEACH}"/>'
+    body += f'<path d="{actual}" fill="none" stroke="{CORAL}" stroke-width="3" stroke-linejoin="round"/>'
+    body += f'<path d="{forecast}" fill="none" stroke="{PISTACHIO}" stroke-width="3" stroke-dasharray="7 6" class="f"/>'
+    body += f'<circle cx="698" cy="74" r="6" fill="{APRICOT}"/>'
     body += t(40, 72, "Aayush M Anand", 36, TEXT, 700)
-    body += t(40, 108, "AI systems and forecasting for energy markets", 18, MINT, 600)
+    body += t(40, 108, "AI systems and forecasting for energy markets", 18, PISTACHIO, 600)
     body += t(40, 136, "IIT Bombay · B.Tech + M.Tech, Energy Engineering", 14, MUTED)
     return svg(850, 170, "Aayush M Anand: AI systems and forecasting for energy markets", body,
                ".f{animation:d 1.6s linear infinite}@keyframes d{to{stroke-dashoffset:-26}}")
@@ -55,7 +55,7 @@ def timeline():
     body += f'<line x1="{xs[0]}" x2="{xs[-1]}" y1="150" y2="150" stroke="{LINE}" stroke-width="3" class="l"/>'
     for i, (x, (when, what, a, b)) in enumerate(zip(xs, JOURNEY)):
         up = i % 2 == 0
-        accent = (LAVENDER, MINT, PEACH)[i % 3]
+        accent = (CORAL, PISTACHIO, APRICOT)[i % 3]
         top = 62 if up else 176
         card = f'<line x1="{x}" x2="{x}" y1="{142 if up else 158}" y2="{128 if up else 172}" stroke="{LINE}" stroke-width="2"/>'
         card += f'<rect x="{x - 66}" y="{top}" width="132" height="66" rx="9" fill="{BG}" stroke="{LINE}"/>'
