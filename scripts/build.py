@@ -72,7 +72,7 @@ def timeline():
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    for name, content in (("header", header()), ("timeline", timeline())):
+    for name, content in (("banner", header()), ("journey", timeline())):
         (ASSETS / f"{name}.svg").write_text(content, encoding="utf-8", newline="\n")
 
 

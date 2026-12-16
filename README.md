@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Aayush M Anand: AI systems and forecasting for energy markets. IIT Bombay, Energy Engineering.">
+  <img src="assets/banner.svg" width="100%" alt="Aayush M Anand: AI systems and forecasting for energy markets. IIT Bombay, Energy Engineering.">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 > **Forecast honestly, then build the thing that acts on it.**
 > A baseline to beat, a test to prove it, and the negative results left in.
 
-<img src="assets/timeline.svg" width="100%" alt="Journey: IIT Bombay 2021, CPRG 2023, Department General Secretary and Waaree Energies 2024, Master's thesis, Realty AI and Edvanta 2025, KAS Global 2026.">
+<img src="assets/journey.svg" width="100%" alt="Journey: IIT Bombay 2021, CPRG 2023, Department General Secretary and Waaree Energies 2024, Master's thesis, Realty AI and Edvanta 2025, KAS Global 2026.">
 
 ## AI projects
 
