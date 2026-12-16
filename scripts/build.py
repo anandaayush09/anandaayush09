@@ -3,76 +3,109 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
-BG, BG2, LINE = "#fff8ef", "#ffeadb", "#ecc6ae"
-CORAL, PISTACHIO, APRICOT, TEXT, MUTED = "#c4432b", "#52701c", "#a45c00", "#3b251d", "#6e564a"
+# Warm paper, dark ink, soft pastels. Edit the text below, then run this file.
+INK, SOFT, PAPER = "#33241f", "#6a5750", "#fffaf2"
+PEACH, PISTACHIO, LILAC, BUTTER, CORAL = "#ffd9c7", "#dcedb9", "#e9dcfa", "#ffe9a8", "#ff8a70"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 
-def svg(w, h, title, body, css=""):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
-<title>{title}</title>
+def svg(w, h, alt, body, css=""):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{alt}">
+<title>{alt}</title>
 <style>text{{font-family:{FONT}}}{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG2}"/></linearGradient></defs>
-<rect width="{w}" height="{h}" rx="14" fill="url(#g)"/>
 {body}
 </svg>
 """
 
 
-def t(x, y, s, size=14, fill=TEXT, weight=400, anchor="start", extra=""):
-    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}" {extra}>{s}</text>'
+def t(x, y, s, size=15, fill=INK, weight=400, anchor="start"):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{s}</text>'
 
 
-def header():
-    # A price curve with its forecast: the thing most of the projects do.
-    actual = "M500 128 L530 112 L558 120 L586 84 L614 98 L642 62 L670 90 L698 74"
-    forecast = "M698 74 L728 92 L756 58 L784 70 L816 40"
-    body = "".join(f'<line x1="500" x2="816" y1="{y}" y2="{y}" stroke="{LINE}" stroke-width="1"/>' for y in (48, 88, 128))
-    body += f'<path d="{actual}" fill="none" stroke="{CORAL}" stroke-width="3" stroke-linejoin="round"/>'
-    body += f'<path d="{forecast}" fill="none" stroke="{PISTACHIO}" stroke-width="3" stroke-dasharray="7 6" class="f"/>'
-    body += f'<circle cx="698" cy="74" r="6" fill="{APRICOT}"/>'
-    body += t(40, 72, "Aayush M Anand", 36, TEXT, 700)
-    body += t(40, 108, "AI systems and forecasting for energy markets", 18, PISTACHIO, 600)
-    body += t(40, 136, "IIT Bombay · B.Tech + M.Tech, Energy Engineering", 14, MUTED)
-    return svg(850, 170, "Aayush M Anand: AI systems and forecasting for energy markets", body,
-               ".f{animation:d 1.6s linear infinite}@keyframes d{to{stroke-dashoffset:-26}}")
+def box(x, y, w, h, fill, r=16, shadow=6):
+    """A sticker: outlined block with a solid offset shadow."""
+    return (f'<rect x="{x + shadow}" y="{y + shadow}" width="{w}" height="{h}" rx="{r}" fill="{INK}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{INK}" stroke-width="2.5"/>')
 
 
-JOURNEY = [
-    ("Nov 2021", "IIT Bombay", "Energy Engineering,", "dual degree"),
-    ("Dec 2023", "CPRG", "Policy research:", "EVs, green hydrogen"),
-    ("Apr 2024", "Dept. Gen. Sec.", "Represented the", "energy department"),
-    ("May 2024", "Waaree Energies", "Electrolyser", "techno-economics"),
-    ("May 2025", "Master's thesis", "Crude oil volatility", "and risk forecasting"),
-    ("Jun 2025", "Realty AI, Edvanta", "Generative AI", "internships"),
-    ("Jul 2026", "KAS Global", "Associate AI", "Researcher"),
-]
+def hero():
+    b = box(3, 3, 838, 244, PAPER)
+    b += t(36, 58, "Hi, I'm", 20, SOFT, 600)
+    b += t(34, 108, "Aayush Anand", 48, INK, 800)
+    b += t(36, 146, "Agentic AI Developer · Energy Systems Engineer", 21, "#b43a22", 700)
+    b += t(36, 176, "I build LLM agents that check their own work.", 18, INK)
+    b += f'<rect x="36" y="196" width="318" height="32" rx="16" fill="{PISTACHIO}" stroke="{INK}" stroke-width="2"/>'
+    b += f'<circle cx="56" cy="212" r="6" fill="#4d7c0f" class="p"/>' + t(72, 218, "Open to AI engineering roles", 16, INK, 700)
+    # generate -> judge -> ship, with a retry loop back
+    for y, label, fill in ((34, "generate", PEACH), (102, "judge", LILAC), (170, "ship", BUTTER)):
+        b += box(618, y, 164, 44, fill, 12, 4) + t(700, y + 29, label, 19, INK, 700, "middle")
+    b += f'<path d="M700 82 v16 M700 150 v16" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<path d="M618 124 C560 124 560 56 612 56" fill="none" stroke="{CORAL}" stroke-width="3" stroke-dasharray="7 6" class="f"/>'
+    b += f'<path d="M604 49 L616 56 L604 63" fill="none" stroke="{CORAL}" stroke-width="3"/>'
+    b += t(566, 94, "retry", 15, "#b43a22", 700, "middle")
+    css = (".f{animation:d 1.4s linear infinite}@keyframes d{to{stroke-dashoffset:-26}}"
+           ".p{animation:o 1.8s ease-in-out infinite}@keyframes o{50%{opacity:.25}}")
+    return svg(850, 256, "Aayush Anand, Agentic AI Developer and Energy Systems Engineer. I build LLM agents that check their own work. Open to AI engineering roles.", b, css)
 
 
-def timeline():
-    body = t(32, 38, "Journey", 18, TEXT, 700)
-    xs = [78 + i * 116 for i in range(len(JOURNEY))]
-    body += f'<line x1="{xs[0]}" x2="{xs[-1]}" y1="150" y2="150" stroke="{LINE}" stroke-width="3" class="l"/>'
-    for i, (x, (when, what, a, b)) in enumerate(zip(xs, JOURNEY)):
-        up = i % 2 == 0
-        accent = (CORAL, PISTACHIO, APRICOT)[i % 3]
-        top = 62 if up else 176
-        card = f'<line x1="{x}" x2="{x}" y1="{142 if up else 158}" y2="{128 if up else 172}" stroke="{LINE}" stroke-width="2"/>'
-        card += f'<rect x="{x - 66}" y="{top}" width="132" height="66" rx="9" fill="#ffffff" stroke="{LINE}"/>'
-        card += t(x, top + 20, what, 12, TEXT, 700, "middle")
-        card += t(x, top + 39, a, 11, MUTED, 400, "middle") + t(x, top + 54, b, 11, MUTED, 400, "middle")
-        card += f'<circle cx="{x}" cy="150" r="7" fill="{accent}" stroke="{BG}" stroke-width="3"/>'
-        card += t(x, 172 if up else 138, when, 11, accent, 600, "middle")
-        body += f'<g class="c" style="animation-delay:{i * .25}s">{card}</g>'
-    alt = "Journey: " + "; ".join(f"{w} {n}, {a} {b}" for w, n, a, b in JOURNEY)
-    css = (".c{animation:in .6s ease-out both}@keyframes in{from{opacity:0}to{opacity:1}}"
-           ".l{stroke-dasharray:700;animation:dr 2s ease-out both}@keyframes dr{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}")
-    return svg(852, 262, alt, body, css)
+def work():
+    b = box(3, 3, 838, 196, LILAC)
+    b += t(32, 44, "Work", 22, INK, 800)
+    b += t(816, 44, "MySellerCentral · KAS Global Commerce · Jul – Nov 2026", 15, SOFT, 600, "end")
+    for x, title, lines in (
+        (30, "A+ content platform", ("Multi-agent generation for Amazon sellers.", "An LLM judge runs 18 image checks and", "retries before anything is delivered.")),
+        (432, "Listing quality engine", ("Scores listing text and images on a", "100-point rubric of 33 weighted checks,", "then rewrites with numbers grounded.")),
+    ):
+        b += box(x, 66, 380, 110, PAPER, 12, 4) + t(x + 18, 94, title, 18, INK, 700)
+        for i, line in enumerate(lines):
+            b += t(x + 18, 120 + i * 21, line, 15, SOFT)
+    return svg(850, 208, "Work at MySellerCentral and KAS Global Commerce, July to November 2026: a multi-agent A+ content platform with an 18-check LLM judge, and a listing quality engine with 33 weighted checks.", b)
+
+
+PROJECTS = {
+    "traffic": (PEACH, "Agentic traffic", ("Reinforcement learning agents run the", "signals; an LLM layer handles incidents."),
+                "13–15% lower wait in simulation", "RL · LangGraph · SUMO"),
+    "grounded": (PISTACHIO, "Grounded or not", ("Checks an AI answer claim by claim", "against the policy it should follow."),
+                 "Shows the line that backs each claim", "Python · LLM evaluation"),
+    "rtm": (BUTTER, "RTM price forecast", ("Real-time electricity prices on the", "Indian Energy Exchange, with an app."),
+            "14.7% lower error than yesterday", "LightGBM · Streamlit · DVC"),
+    "oil": (LILAC, "Crude oil risk", ("Volatility and tail-risk forecasts for", "Brent and WTI. My Master's thesis."),
+            "16–23% better than naive at 5 days", "HAR · GARCH · backtesting"),
+}
+
+
+def card(fill, name, lines, proof, stack):
+    b = box(3, 3, 404, 212, fill)
+    b += t(26, 46, name, 24, INK, 800) + t(382, 46, "↗", 22, INK, 700, "end")
+    for i, line in enumerate(lines):
+        b += t(26, 78 + i * 23, line, 17, INK)
+    b += f'<rect x="24" y="128" width="362" height="34" rx="17" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
+    b += t(205, 150, proof, 16, INK, 700, "middle")
+    b += t(26, 194, stack, 15, SOFT, 600)
+    return svg(415, 224, f"{name}: {' '.join(lines)} {proof}. {stack}.", b)
+
+
+JOURNEY = [("2021", "IIT Bombay", "Energy Engg."), ("2023", "CPRG", "Policy research"), ("2024", "Waaree", "Research analyst"),
+           ("2024", "Gen. Secretary", "Energy dept."), ("2025", "Edvanta", "AI developer"), ("2026", "MySellerCentral", "Agentic AI")]
+
+
+def journey():
+    b = box(3, 3, 838, 156, PAPER)
+    b += t(32, 40, "Path so far", 22, INK, 800)
+    b += f'<line x1="86" x2="766" y1="78" y2="78" stroke="{INK}" stroke-width="3"/>'
+    for i, (year, what, role) in enumerate(JOURNEY):
+        x = 86 + i * 136
+        fill = (PEACH, PISTACHIO, BUTTER, LILAC)[i % 4]
+        b += f'<circle cx="{x}" cy="78" r="10" fill="{fill}" stroke="{INK}" stroke-width="2.5"/>'
+        b += t(x, 110, what, 16, INK, 700, "middle") + t(x, 130, role, 14, SOFT, 400, "middle") + t(x, 148, year, 13, SOFT, 700, "middle")
+    return svg(850, 168, "Path so far: " + "; ".join(" ".join(j) for j in JOURNEY), b)
 
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    for name, content in (("banner-light", header()), ("journey-light", timeline())):
+    cards = {"hero": hero(), "work": work(), "path": journey()}
+    cards.update({f"project-{k}": card(*v) for k, v in PROJECTS.items()})
+    for name, content in cards.items():
         (ASSETS / f"{name}.svg").write_text(content, encoding="utf-8", newline="\n")
 
 

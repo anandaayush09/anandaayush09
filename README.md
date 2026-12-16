@@ -1,23 +1,20 @@
-<p align="center">
-  <img src="assets/banner-light.svg" width="100%" alt="Aayush M Anand: AI systems and forecasting for energy markets. IIT Bombay, Energy Engineering.">
-</p>
+<img src="assets/hero.svg" width="100%" alt="Aayush Anand, Agentic AI Developer and Energy Systems Engineer. I build LLM agents that check their own work. Open to AI engineering roles.">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/aayushanand09/"><img src="https://img.shields.io/badge/LinkedIn-connect-e8735c?style=for-the-badge&labelColor=ffeadb" alt="LinkedIn"></a>
-  <a href="https://github.com/anandaayush09?tab=repositories"><img src="https://img.shields.io/badge/Projects-browse_all-e8735c?style=for-the-badge&labelColor=ffeadb" alt="All repositories"></a>
+  <a href="https://www.linkedin.com/in/aayushanand09/"><img src="https://img.shields.io/badge/LinkedIn-say_hello-ff8a70?style=for-the-badge&labelColor=ffe9a8" alt="Say hello on LinkedIn"></a>
+  <a href="https://github.com/anandaayush09?tab=repositories"><img src="https://img.shields.io/badge/Code-all_repositories-ff8a70?style=for-the-badge&labelColor=ffe9a8" alt="All repositories"></a>
 </p>
 
-> **Forecast honestly, then build the thing that acts on it.**
-> A baseline to beat, a test to prove it, and the negative results left in.
+<img src="assets/work.svg" width="100%" alt="At MySellerCentral and KAS Global Commerce: a multi-agent A+ content platform with an 18-check LLM judge, and a listing quality engine with 33 weighted checks.">
 
-<img src="assets/journey-light.svg" width="100%" alt="Journey: IIT Bombay 2021, CPRG 2023, Department General Secretary and Waaree Energies 2024, Master's thesis, Realty AI and Edvanta 2025, KAS Global 2026.">
+<p align="center">
+  <a href="https://github.com/anandaayush09/agentic-traffic"><img src="assets/project-traffic.svg" width="49%" alt="Agentic traffic: multi-agent signal control, 13–15% lower wait in simulation"></a>
+  <a href="https://github.com/anandaayush09/grounded-or-not"><img src="assets/project-grounded.svg" width="49%" alt="Grounded or not: checks an AI answer claim by claim against its source"></a>
+  <a href="https://github.com/anandaayush09/RTM-Price-Forecasting"><img src="assets/project-rtm.svg" width="49%" alt="RTM price forecast: 14.7% lower error than yesterday's price"></a>
+  <a href="https://github.com/anandaayush09/Forecasting-Crude-Oil-Prices"><img src="assets/project-oil.svg" width="49%" alt="Crude oil risk: 16–23% better than naive at 5 days"></a>
+</p>
 
-## AI projects
+> *"One of the most dependable people on my team."*
+> — my manager, vouching for me on LinkedIn
 
-| Project | What it does |
-|---|---|
-| [Agentic traffic](https://github.com/anandaayush09/agentic-traffic) | Multi-agent reinforcement learning and an LLM incident layer for adaptive traffic signals |
-| [RTM price forecasting](https://github.com/anandaayush09/RTM-Price-Forecasting) | Real-time electricity price forecasts for the Indian Energy Exchange, with an app and CLI |
-| [Crude oil risk](https://github.com/anandaayush09/Forecasting-Crude-Oil-Prices) | Out-of-sample volatility and tail-risk forecasting for Brent and WTI |
-| [Grounded or not](https://github.com/anandaayush09/grounded-or-not) | Checks which claims in an AI answer a reference document supports |
-| [Video → avatar narration](https://github.com/anandaayush09/Automated-Video-Generation-Pipeline) | Picks a video's key moments and adds AI-avatar introductions |
+<img src="assets/path.svg" width="100%" alt="Path so far: IIT Bombay 2021, CPRG 2023, Waaree and Department General Secretary 2024, Edvanta 2025, MySellerCentral 2026.">
