@@ -63,10 +63,6 @@ def work():
 
 
 PROJECTS = {
-    "traffic": (PEACH, "Agentic traffic", ("Reinforcement learning agents run the", "signals; an LLM layer handles incidents."),
-                "13–15% lower wait in simulation", "RL · LangGraph · SUMO"),
-    "grounded": (PISTACHIO, "Grounded or not", ("Checks an AI answer claim by claim", "against the policy it should follow."),
-                 "Shows the line that backs each claim", "Python · LLM evaluation"),
     "rtm": (BUTTER, "RTM price forecast", ("Real-time electricity prices on the", "Indian Energy Exchange, with an app."),
             "14.7% lower error than yesterday", "LightGBM · Streamlit · DVC"),
     "oil": (LILAC, "Crude oil risk", ("Volatility and tail-risk forecasts for", "Brent and WTI. My Master's thesis."),

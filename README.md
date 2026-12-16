@@ -8,8 +8,6 @@
 <img src="assets/work.svg" width="100%" alt="At MySellerCentral and KAS Global Commerce: a multi-agent A+ content platform with an 18-check LLM judge, and a listing quality engine with 33 weighted checks.">
 
 <p align="center">
-  <a href="https://github.com/anandaayush09/agentic-traffic"><img src="assets/project-traffic.svg" width="49%" alt="Agentic traffic: multi-agent signal control, 13–15% lower wait in simulation"></a>
-  <a href="https://github.com/anandaayush09/grounded-or-not"><img src="assets/project-grounded.svg" width="49%" alt="Grounded or not: checks an AI answer claim by claim against its source"></a>
   <a href="https://github.com/anandaayush09/RTM-Price-Forecasting"><img src="assets/project-rtm.svg" width="49%" alt="RTM price forecast: 14.7% lower error than yesterday's price"></a>
   <a href="https://github.com/anandaayush09/Forecasting-Crude-Oil-Prices"><img src="assets/project-oil.svg" width="49%" alt="Crude oil risk: 16–23% better than naive at 5 days"></a>
 </p>
